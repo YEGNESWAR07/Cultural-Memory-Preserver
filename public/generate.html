@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate Stories | Cultural Memory Preserver</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="animated-background">
+        <div class="floating-pattern" style="top: 10%; left: 10%; font-size: 100px;">✨</div>
+        <div class="floating-pattern" style="top: 60%; right: 15%; font-size: 80px; animation-delay: 5s;">📖</div>
+        <div class="floating-pattern" style="bottom: 20%; left: 20%; font-size: 90px; animation-delay: 10s;">🎭</div>
+        <div class="floating-pattern" style="top: 35%; right: 30%; font-size: 75px; animation-delay: 8s;">🎵</div>
+        <div class="floating-pattern" style="bottom: 45%; left: 35%; font-size: 70px; animation-delay: 13s;">🕉️</div>
+        <div class="floating-pattern" style="top: 75%; right: 10%; font-size: 85px; animation-delay: 16s;">🪔</div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">🎭</span>
+                    <span>Cultural Memory</span>
+                </a>
+                <nav>
+                    <ul class="nav">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="upload.html">Upload</a></li>
+                        <li><a href="archive.html">Archive</a></li>
+                        <li><a href="generate.html" class="active">Generate</a></li>
+                        <li><a href="about.html">About</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container" style="padding: var(--spacing-2xl) var(--spacing-md);">
+        <div class="section-header">
+            <h1 class="section-title">Generate New Stories</h1>
+            <p class="text-secondary">Create new narratives in traditional cultural styles using AI</p>
+        </div>
+
+        <!-- Generation Form -->
+        <div class="card">
+            <form id="generateForm">
+                <div class="grid grid-2">
+                    <div class="form-group">
+                        <label class="form-label">Category *</label>
+                        <select class="form-select" id="genCategory" required>
+                            <option value="">Select type</option>
+                            <option value="folk_song">Folk Song</option>
+                            <option value="temple_chant">Temple Chant</option>
+                            <option value="village_story">Village Story</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Region</label>
+                        <input type="text" class="form-input" id="genRegion" placeholder="e.g., Tamil Nadu">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Theme</label>
+                    <input type="text" class="form-input" id="genTheme"
+                        placeholder="e.g., harvest festival, monsoon, village life">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Style Reference (Optional)</label>
+                    <textarea class="form-textarea" id="genStyle" rows="4"
+                        placeholder="Paste an example of the style you want to emulate..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Cultural Context (Optional)</label>
+                    <textarea class="form-textarea" id="genContext" rows="4"
+                        placeholder="Provide cultural background, traditions, or context..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="generateBtn">
+                    <span>✨</span>
+                    Generate Story
+                </button>
+            </form>
+        </div>
+
+        <!-- Generated Output -->
+        <div id="generatedOutput" class="hidden" style="margin-top: var(--spacing-xl);">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Generated Content</h3>
+                </div>
+                <div id="generatedText" style="white-space: pre-wrap; line-height: 1.8; color: var(--text-primary);">
+                </div>
+
+                <!-- Text-to-Speech Controls -->
+                <div class="mt-lg"
+                    style="background: var(--bg-tertiary); padding: var(--spacing-md); border-radius: var(--radius-md);">
+                    <h4 style="margin-bottom: var(--spacing-sm);">🔊 Listen to Story</h4>
+                    <div style="display: flex; gap: var(--spacing-sm); flex-wrap: wrap; align-items: center;">
+                        <button class="btn btn-secondary" id="playBtn">
+                            <span>▶️</span>
+                            Play
+                        </button>
+                        <button class="btn btn-secondary" id="pauseBtn" disabled>
+                            <span>⏸️</span>
+                            Pause
+                        </button>
+                        <button class="btn btn-secondary" id="stopBtn" disabled>
+                            <span>⏹️</span>
+                            Stop
+                        </button>
+                        <div class="form-group" style="margin: 0; flex: 1; min-width: 200px;">
+                            <label class="form-label" style="margin-bottom: 0.25rem;">Speed</label>
+                            <input type="range" id="speedControl" min="0.5" max="2" step="0.1" value="1"
+                                style="width: 100%;">
+                            <span id="speedValue" class="text-muted" style="font-size: 0.875rem;">1.0x</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div style="display: flex; gap: var(--spacing-md); margin-top: var(--spacing-lg); flex-wrap: wrap;">
+                    <button class="btn btn-primary" id="saveGeneratedBtn">
+                        <span>💾</span>
+                        Save to Archive
+                    </button>
+                    <button class="btn btn-secondary" id="copyGeneratedBtn">
+                        <span>📋</span>
+                        Copy Text
+                    </button>
+                    <button class="btn btn-secondary" id="downloadAudioBtn">
+                        <span>⬇️</span>
+                        Download Audio
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Cultural Memory Preserver. Preserving heritage, one story at a time.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/generate.js"></script>
+</body>
+
+</html>

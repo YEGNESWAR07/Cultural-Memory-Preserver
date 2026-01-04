@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload & Record | Cultural Memory Preserver</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="animated-background">
+        <div class="floating-pattern" style="top: 10%; left: 10%; font-size: 100px;">🎤</div>
+        <div class="floating-pattern" style="top: 60%; right: 15%; font-size: 80px; animation-delay: 5s;">📼</div>
+        <div class="floating-pattern" style="bottom: 20%; left: 20%; font-size: 90px; animation-delay: 10s;">🎵</div>
+        <div class="floating-pattern" style="top: 45%; right: 40%; font-size: 75px; animation-delay: 9s;">🎧</div>
+        <div class="floating-pattern" style="bottom: 55%; left: 35%; font-size: 80px; animation-delay: 15s;">📻</div>
+        <div class="floating-pattern" style="top: 25%; left: 45%; font-size: 70px; animation-delay: 6s;">🔊</div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">🎭</span>
+                    <span>Cultural Memory</span>
+                </a>
+                <nav>
+                    <ul class="nav">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="upload.html" class="active">Upload</a></li>
+                        <li><a href="archive.html">Archive</a></li>
+                        <li><a href="generate.html">Generate</a></li>
+                        <li><a href="about.html">About</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container" style="padding: var(--spacing-2xl) var(--spacing-md);">
+        <div class="section-header">
+            <h1 class="section-title">Upload & Transcribe</h1>
+            <p class="text-secondary">Preserve oral traditions by uploading audio or recording directly</p>
+        </div>
+
+        <div class="grid grid-2">
+            <!-- Upload Section -->
+            <div class="card">
+                <h3>📤 Upload Audio File</h3>
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">🎵</div>
+                    <p><strong>Drag and drop audio file here</strong></p>
+                    <p class="text-muted">or click to browse</p>
+                    <p class="text-muted" style="font-size: 0.875rem;">Supported: MP3, WAV, OGG, WebM (Max 50MB)</p>
+                    <input type="file" id="audioFile" accept="audio/*" style="display: none;">
+                </div>
+                <div id="uploadStatus" class="hidden mt-md"></div>
+            </div>
+
+            <!-- Record Section -->
+            <div class="card">
+                <h3>🎤 Record Audio</h3>
+                <div style="text-align: center; padding: var(--spacing-lg) 0;">
+                    <div style="font-size: 4rem; margin-bottom: var(--spacing-md);" id="recordIcon">🎙️</div>
+                    <div style="display: flex; gap: var(--spacing-sm); justify-content: center; flex-wrap: wrap;">
+                        <button class="btn btn-primary" id="startRecordBtn">
+                            <span>⏺️</span>
+                            Start Recording
+                        </button>
+                        <button class="btn btn-danger" id="stopRecordBtn" disabled>
+                            <span>⏹️</span>
+                            Stop Recording
+                        </button>
+                    </div>
+                    <p class="text-muted mt-md" id="recordingTime">00:00</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Audio Preview -->
+        <div id="audioPreview" class="hidden mt-lg">
+            <div class="card">
+                <h3>🔊 Audio Preview</h3>
+                <div class="audio-player">
+                    <audio id="audioPlayer" controls style="width: 100%;"></audio>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transcription Form -->
+        <div id="transcriptionSection" class="hidden mt-lg">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Add Cultural Details</h3>
+                </div>
+                <form id="transcriptionForm">
+                    <div class="grid grid-2">
+                        <div class="form-group">
+                            <label class="form-label">Title *</label>
+                            <input type="text" class="form-input" id="itemTitle" required
+                                placeholder="e.g., Harvest Song">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Category *</label>
+                            <select class="form-select" id="itemCategory" required>
+                                <option value="">Select category</option>
+                                <option value="folk_song">Folk Song</option>
+                                <option value="temple_chant">Temple Chant</option>
+                                <option value="village_story">Village Story</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-2">
+                        <div class="form-group">
+                            <label class="form-label">Region</label>
+                            <input type="text" class="form-input" id="itemRegion" placeholder="e.g., Tamil Nadu">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Language</label>
+                            <input type="text" class="form-input" id="itemLanguage" placeholder="e.g., Tamil">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Dialect</label>
+                        <input type="text" class="form-input" id="itemDialect" placeholder="e.g., Kongu Tamil">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Transcription</label>
+                        <textarea class="form-textarea" id="itemTranscription" rows="8"
+                            placeholder="Enter the text of the oral tradition..."></textarea>
+                    </div>
+
+                    <div style="display: flex; gap: var(--spacing-md); flex-wrap: wrap;">
+                        <button type="submit" class="btn btn-primary">
+                            <span>💾</span>
+                            Save to Archive
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="enhanceBtn">
+                            <span>✨</span>
+                            Enhance with AI
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Cultural Memory Preserver. Preserving heritage, one story at a time.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/upload.js"></script>
+</body>
+
+</html>

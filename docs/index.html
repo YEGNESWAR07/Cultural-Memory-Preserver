@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cultural Memory Preserver - Digitize and preserve local oral traditions using AI">
+    <title>Cultural Memory Preserver - AI-Powered Cultural Heritage Preservation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            color: white;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .tagline {
+            font-size: 1.3em;
+            opacity: 0.95;
+            margin-bottom: 30px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #667eea;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .content {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            margin-top: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .feature-card {
+            padding: 30px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px 0;
+            justify-content: center;
+        }
+
+        .tech-badge {
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            border-radius: 25px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        .screenshot {
+            width: 100%;
+            max-width: 800px;
+            margin: 30px auto;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+            margin-top: 40px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 40px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            color: #666;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🎭 Cultural Memory Preserver</h1>
+            <p class="tagline">Digitize and preserve local oral traditions using AI-powered technology</p>
+            <div class="cta-buttons">
+                <a href="https://github.com/YEGNESWAR07/Cultural-Memory-Preserver" class="btn btn-primary">View on
+                    GitHub</a>
+                <a href="https://github.com/YEGNESWAR07/Cultural-Memory-Preserver#-quick-start"
+                    class="btn btn-secondary">Get Started</a>
+            </div>
+        </header>
+
+        <div class="content">
+            <h2 style="text-align: center; color: #667eea; margin-bottom: 30px;">Why This Matters</h2>
+            <p style="text-align: center; font-size: 1.1em; margin-bottom: 40px;">
+                Most AI projects focus on mainstream content, ignoring regional oral traditions that form the backbone
+                of cultural identity.
+                This project preserves endangered cultural memory, digitizes oral traditions for future generations, and
+                enables continuation through AI-generated content.
+            </p>
+
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">🎤</div>
+                    <h3>Audio Recording</h3>
+                    <p>Record directly in browser or upload existing audio files of folk songs, temple chants, and
+                        village stories.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI Transcription</h3>
+                    <p>Automatic speech-to-text with cultural context enhancement using Google's Gemini AI.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>Living Archive</h3>
+                    <p>Searchable database of cultural items with rich metadata, categories, and regional information.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">✨</div>
+                    <h3>Story Generation</h3>
+                    <p>AI-powered creation of new narratives in traditional styles, preserving authentic cultural
+                        patterns.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Style Transfer</h3>
+                    <p>Learn and replicate unique patterns of oral traditions to maintain cultural authenticity.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Smart Search</h3>
+                    <p>Filter by category, region, language, or keywords to easily find specific cultural items.</p>
+                </div>
+            </div>
+
+            <h2 style="text-align: center; color: #667eea; margin: 50px 0 30px;">Technology Stack</h2>
+            <div class="tech-stack">
+                <span class="tech-badge">Node.js</span>
+                <span class="tech-badge">Express</span>
+                <span class="tech-badge">SQLite3</span>
+                <span class="tech-badge">Google Gemini AI</span>
+                <span class="tech-badge">HTML5</span>
+                <span class="tech-badge">Vanilla CSS</span>
+                <span class="tech-badge">JavaScript ES6+</span>
+                <span class="tech-badge">Web Speech API</span>
+            </div>
+
+            <h2 style="text-align: center; color: #667eea; margin: 50px 0 30px;">Features at a Glance</h2>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">Cultural Categories</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Stories to Preserve</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">AI</div>
+                    <div class="stat-label">Powered Generation</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Open Source</div>
+                </div>
+            </div>
+
+            <h2 style="text-align: center; color: #667eea; margin: 50px 0 30px;">Quick Start</h2>
+            <div style="background: #f5f7fa; padding: 30px; border-radius: 10px; margin: 20px 0;">
+                <pre style="overflow-x: auto;"><code># Clone the repository
+git clone https://github.com/YEGNESWAR07/Cultural-Memory-Preserver.git
+
+# Navigate to project directory
+cd Cultural-Memory-Preserver
+
+# Install dependencies
+npm install
+
+# Configure environment variables
+# Copy .env.example to .env and add your Gemini API key
+
+# Start the server
+npm start
+
+# Open browser
+# Navigate to http://localhost:3000</code></pre>
+            </div>
+
+            <h2 style="text-align: center; color: #667eea; margin: 50px 0 30px;">Categories</h2>
+            <ul style="list-style: none; padding: 0;">
+                <li style="padding: 15px; margin: 10px 0; background: #f5f7fa; border-radius: 8px;">
+                    <strong>🎵 Folk Song:</strong> Traditional songs passed through generations
+                </li>
+                <li style="padding: 15px; margin: 10px 0; background: #f5f7fa; border-radius: 8px;">
+                    <strong>🕉️ Temple Chant:</strong> Devotional verses and religious chants
+                </li>
+                <li style="padding: 15px; margin: 10px 0; background: #f5f7fa; border-radius: 8px;">
+                    <strong>📖 Village Story:</strong> Folk tales and oral narratives
+                </li>
+                <li style="padding: 15px; margin: 10px 0; background: #f5f7fa; border-radius: 8px;">
+                    <strong>🌟 Other:</strong> Other forms of oral traditions
+                </li>
+            </ul>
+
+            <div style="text-align: center; margin: 50px 0;">
+                <h2 style="color: #667eea; margin-bottom: 20px;">Get Involved</h2>
+                <p style="font-size: 1.1em; margin-bottom: 30px;">
+                    Help preserve cultural heritage by contributing to this project or using it to digitize your local
+                    traditions.
+                </p>
+                <div class="cta-buttons">
+                    <a href="https://github.com/YEGNESWAR07/Cultural-Memory-Preserver/issues"
+                        class="btn btn-primary">Report Issues</a>
+                    <a href="https://github.com/YEGNESWAR07/Cultural-Memory-Preserver/fork"
+                        class="btn btn-secondary">Fork Project</a>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Built with ❤️ for preserving cultural heritage and oral traditions worldwide</p>
+            <p style="margin-top: 10px; opacity: 0.8;">MIT License © 2026 YEGNESWAR07</p>
+        </footer>
+    </div>
+</body>
+
+</html>

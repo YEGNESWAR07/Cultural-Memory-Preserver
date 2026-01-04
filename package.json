@@ -1,0 +1,27 @@
+{
+  "name": "cultural-memory-preserver",
+  "version": "1.0.0",
+  "description": "A GenAI system that digitizes local oral traditions and generates new narratives in the same style",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "cultural-preservation",
+    "oral-traditions",
+    "genai",
+    "speech-to-text",
+    "story-generation"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1",
+    "sqlite3": "^5.1.7"
+  }
+}
